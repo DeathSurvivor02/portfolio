@@ -107,7 +107,7 @@ export const projects = [
     notes: [
       "Express router handling parameterized player lookup (/api/player/:name/:tag) and match history routes.",
       "Stateless serverless export designed for Vercel Node runtime deployment.",
-      "Provider fallback between two upstream APIs, with a demo mode when no API key is set.",
+      "Uses the Henrik or Riot API depending on which key is set, and serves demo data when neither is.",
       "JSON normalization layer formatting raw match telemetry for frontend and bot consumers.",
     ],
     stack: ["JavaScript", "Node.js", "Express", "REST API", "CORS", "Vercel Serverless"],
@@ -122,7 +122,7 @@ export const projects = [
     repoUrl: "https://github.com/DeathSurvivor02/Transit-Routing-Engine",
     liveUrl: "https://web-preview-rose.vercel.app",
     description:
-      "Offline transit routing in Flutter: finds multi-hop trips with transfers, schedule windows and walking links, using the Connection Scan Algorithm and time-dependent A* on an encrypted local database.",
+      "Offline transit routing in Flutter: finds multi-hop trips with transfers, schedule windows and walking links, using the Connection Scan Algorithm and time-dependent A* on a bundled local SQLite database.",
     flow: [
       { label: "Flutter Client", sub: "Origin → destination" },
       { label: "CSA / A* Engine", sub: "Background isolate" },
@@ -130,11 +130,11 @@ export const projects = [
     ],
     notes: [
       "Connection Scan Algorithm and time-dependent A* run in background isolates, off the UI thread.",
-      "SQLite R*Tree spatial index for fast nearby-stop lookups, stored with SQLCipher encryption.",
+      "SQLite R*Tree spatial index for fast nearby-stop lookups. SQLCipher encryption is written but not enabled yet.",
       "Webster signal-delay model applied to route timings at intersections.",
-      "11 unit, widget and golden test files covering routing, spatial indexing and UI logic.",
+      "9 unit, widget and golden test files covering routing, spatial indexing and UI logic.",
     ],
-    stack: ["Dart", "Flutter", "SQLite / SQLCipher", "Graph Search (CSA, A*)", "OpenStreetMap"],
+    stack: ["Dart", "Flutter", "SQLite", "Graph Search (CSA, A*)", "OpenStreetMap"],
     demo: "transit",
   },
 ];
