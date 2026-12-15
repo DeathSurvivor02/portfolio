@@ -10,7 +10,7 @@ export const profile = {
   location: "Toronto, ON",
   availability: "Open to new grad roles · Graduating Spring 2027",
   summary:
-    "Engineering full-stack inventory platforms, REST APIs, automated developer telemetry daemons, and algorithmic transit routing engines. Grounded in Computer Science & Mathematics with production C#, TypeScript, Python, and C/C++.",
+    "Building full-stack apps, REST APIs and transit routing algorithms in C#, TypeScript, Python and Dart, with tests behind the core logic. Grounded in Computer Science & Mathematics coursework and day-to-day retail tech implementation work.",
   facts: [
     { label: "Based in", value: "Toronto, Ontario" },
     { label: "Studying", value: "Software Engineering Technology (Co-op), Centennial College" },
@@ -38,7 +38,6 @@ export const skillGroups = [
       { name: "C / C++ (Memory & Wasm)", tag: "Systems" },
       { name: "TypeScript / JavaScript", tag: "Core" },
       { name: "Kotlin", tag: "JVM / Backend" },
-      { name: "OAuth 2.0 / JWT", tag: "Auth" },
       { name: "SQL (PostgreSQL, Neon, MS SQL)", tag: "Relational" },
     ],
   },
@@ -58,11 +57,9 @@ export const skillGroups = [
     id: "infra",
     title: "Infra, Data & Tooling",
     skills: [
-      { name: "Git & GitHub Actions CI", tag: "VCS / CI" },
+      { name: "Git & GitHub", tag: "VCS" },
       { name: "Vercel Serverless & Docker", tag: "Deploy" },
       { name: "SQLite & Local Persistence", tag: "Storage" },
-      { name: "Amazon Web Services (AWS)", tag: "Cloud" },
-      { name: "Google Cloud Platform", tag: "Cloud" },
       { name: "Linux / Bash & CLI Tooling", tag: "OS / Shell" },
     ],
   },
@@ -71,26 +68,26 @@ export const skillGroups = [
 // status.tone: "live" (green), "wip" (amber), or "neutral"
 export const projects = [
   {
-    id: "siteline-ym",
-    title: "SiteLine — Retail Store Tracking",
-    subtitle: "Retail inventory, importer & multi-store tracking platform",
+    id: "siteline",
+    title: "SiteLine — Retail Rollout Tracking",
+    subtitle: "Planning & tracking platform for multi-store retail rollouts",
     status: { label: "Prototype", tone: "wip" },
     skillGroups: ["systems", "fullstack", "infra"],
-    repoUrl: "https://github.com/DeathSurvivor02/ym-inc-store-tracking",
+    repoUrl: "https://github.com/DeathSurvivor02/siteline",
     description:
-      "A self-initiated store-tracking and inventory platform, built on my own time with simulated data and modeled on a retail POS rollout workflow. Combines a C# desktop client, automated CSV/inventory importer, and React dashboard backed by Neon PostgreSQL.",
+      "A self-initiated platform for planning multi-store retail rollouts, built on my own time with sample data and inspired by retail POS implementation work. Combines a C# WPF desktop app, a Node.js roster importer and a React dashboard on PostgreSQL.",
     flow: [
-      { label: "Store Importer", sub: "SKU / batch sync" },
-      { label: "C# / Node Engine", sub: "Validation & ledger" },
-      { label: "Neon PostgreSQL", sub: "Store inventory DB" },
+      { label: "Roster Importer", sub: "CSV / Excel → SQL" },
+      { label: "C# WPF App", sub: "Stores & work orders" },
+      { label: "PostgreSQL", sub: "Migrations & views" },
     ],
     notes: [
-      "Automated batch importer ingesting store-level SKU counts, transfers, and stock discrepancies.",
-      "C# desktop application interfacing with relational database records and barcode audit trails.",
-      "React frontend dashboard visualizing per-store inventory health and audit timelines.",
-      "Portable standalone sandbox build supporting offline/flash-drive retail deployment.",
+      "Store directory, work orders colour-coded by type, and a 4-5-4 retail fiscal calendar.",
+      "Landlord compliance rules per mall: insurance, union labour and delivery windows.",
+      "Normalized PostgreSQL schema with 8 versioned migrations, indexes and reporting views.",
+      "Node.js importer loading store rosters from CSV and Excel, plus a React + TypeScript dashboard.",
     ],
-    stack: ["C# / .NET", "React", "TypeScript", "PostgreSQL (Neon)", "Batch Importer", "Docker"],
+    stack: ["C# / .NET (WPF)", "PostgreSQL", "React", "TypeScript", "Node.js", "Docker"],
     demo: "siteline",
   },
   {
@@ -104,13 +101,13 @@ export const projects = [
       "A lightweight Node.js and Express REST service exposing structured player profiles, competitive rank metadata, and match statistics for client applications and Discord bots.",
     flow: [
       { label: "Client / Bot", sub: "GET /api/player" },
-      { label: "Express Gateway", sub: "CORS & rate limiter" },
+      { label: "Express API", sub: "Routes & CORS" },
       { label: "Riot / Stats API", sub: "JSON match payload" },
     ],
     notes: [
       "Express router handling parameterized player lookup (/api/player/:name/:tag) and match history routes.",
       "Stateless serverless export designed for Vercel Node runtime deployment.",
-      "Rate-limit guard middleware protecting upstream Riot developer token quotas.",
+      "Provider fallback between two upstream APIs, with a demo mode when no API key is set.",
       "JSON normalization layer formatting raw match telemetry for frontend and bot consumers.",
     ],
     stack: ["JavaScript", "Node.js", "Express", "REST API", "CORS", "Vercel Serverless"],
@@ -125,43 +122,20 @@ export const projects = [
     repoUrl: "https://github.com/DeathSurvivor02/Transit-Routing-Engine",
     liveUrl: "https://web-preview-rose.vercel.app",
     description:
-      "Algorithmic transit routing service resolving multi-hop transfers, schedule windows, and walking links across transit nodes, paired with a Flutter mobile client rendering vector route polylines.",
+      "Offline transit routing in Flutter: finds multi-hop trips with transfers, schedule windows and walking links, using the Connection Scan Algorithm and time-dependent A* on an encrypted local database.",
     flow: [
       { label: "Flutter Client", sub: "Origin → destination" },
-      { label: "A* Graph Engine", sub: "Transfer weights" },
+      { label: "CSA / A* Engine", sub: "Background isolate" },
       { label: "OSM Map Canvas", sub: "Vector polyline" },
     ],
     notes: [
-      "Adjacency graph modeling municipal stations, express corridors, and platform transfer penalties.",
-      "Modified A* search weighting real-time departure headways and transfer walk times.",
-      "Stateless routing response returning serialized hop sequences and polyline coordinates.",
-      "Flutter cross-platform UI rendering interactive transit overlays on OpenStreetMap tiles.",
+      "Connection Scan Algorithm and time-dependent A* run in background isolates, off the UI thread.",
+      "SQLite R*Tree spatial index for fast nearby-stop lookups, stored with SQLCipher encryption.",
+      "Webster signal-delay model applied to route timings at intersections.",
+      "11 unit, widget and golden test files covering routing, spatial indexing and UI logic.",
     ],
-    stack: ["Dart", "Flutter", "Graph Search (A*)", "Node.js", "OpenStreetMap", "GeoJSON"],
+    stack: ["Dart", "Flutter", "SQLite / SQLCipher", "Graph Search (CSA, A*)", "OpenStreetMap"],
     demo: "transit",
-  },
-  {
-    id: "personal-dashboard",
-    title: "Personal Dashboard",
-    subtitle: "Desktop command center for POS support, R&D & daily widgets",
-    status: { label: "Active", tone: "neutral" },
-    skillGroups: ["systems", "fullstack"],
-    repoUrl: "https://github.com/DeathSurvivor02/personal-dashboard",
-    description:
-      "Modular desktop command center built in Rust with Dioxus combining YM Inc. POS support ticket tracking, active R&D notes, and live GitHub, Chess.com, and Daily Wordle widgets.",
-    flow: [
-      { label: "Dioxus Shell", sub: "Sidebar & filters" },
-      { label: "Rust State Core", sub: "Tasks & deadlines" },
-      { label: "R&D / API Sync", sub: "GitHub & notes" },
-    ],
-    notes: [
-      "Rust desktop shell using Dioxus 0.6 with minimal memory footprint and reactive state.",
-      "YM Inc. POS support Kanban & incident log alongside academic assignment progress tracking.",
-      "Dedicated R&D simulation hub documenting fixed-timestep and multi-threading strategies.",
-      "Built-in focus utilities, scratchpad, and external API widgets.",
-    ],
-    stack: ["Rust", "Dioxus", "Serde", "Chrono", "HTML / Tailwind", "Desktop App"],
-    demo: null,
   },
 ];
 
