@@ -1,31 +1,124 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#07080a" />
-    <meta name="description" content="Ean Bynoe — software engineer in Toronto building backend infrastructure, retail data systems, and low-latency tooling. Open to new grad roles." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ean Bynoe — Software Engineer" />
-    <meta property="og:description" content="Backend infrastructure, retail data systems, and low-latency tooling. Open to new grad roles." />
-    <meta name="twitter:card" content="summary" />
-    <title>Ean Bynoe — Software Engineer</title>
-    <script>
-      // Apply the saved (or system) theme before first paint to avoid a flash.
-      (function () {
-        var theme;
-        try { theme = localStorage.getItem("theme"); } catch (e) { /* storage unavailable */ }
-        if (theme !== "light" && theme !== "dark") {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Ean Bynoe, software engineer</title>
+  <meta name="theme-color" content="#120F1A" />
+  <meta name="description" content="Software engineer in Toronto building backend systems, retail data tools, and fast REST APIs. Finishing Software Engineering Technology at Centennial College in April 2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ean Bynoe — Software Engineer" />
+  <meta property="og:description" content="Backend systems, retail data tools, and fast REST APIs. Open to junior developer roles." />
+  <meta name="twitter:card" content="summary" />
+  <script>
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && scrollY < 60) {
+        document.documentElement.classList.add("intro");
+        setTimeout(function () {
+          document.documentElement.classList.remove("intro");
+        }, 6500);
+      }
+    } catch {
+      /* matchMedia unavailable */
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet" />
+</head>
+<body data-skin="purple">
+  <div id="intro" aria-hidden="true">
+    <div class="boot">Compiling <b>ean.bynoe</b> <span id="pct">0%</span></div>
+    <div class="ln" id="ln"></div>
+  </div>
+  <button id="skip" type="button">Skip intro</button>
+  <div id="bar" aria-hidden="true"></div>
+  <div id="field" aria-hidden="true"></div>
+
+  <nav aria-label="Main">
+    <div class="wrap">
+      <b>Ean<span>.</span></b>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header id="hero">
+      <div class="wrap">
+        <p class="hi">Hi, I'm</p>
+        <h1 class="name" id="name" aria-label="Ean Bynoe"></h1>
+        <div class="hrow">
+          <div>
+            <p class="build" aria-live="off">I build <span class="w" id="word">backend systems</span><span class="car" aria-hidden="true"></span></p>
+            <p class="sub">Software engineer in Toronto, finishing Software Engineering Technology at Centennial College in April 2027 and open to junior developer roles.</p>
+            <div class="cta">
+              <a class="btn p" href="#projects">See my projects</a>
+              <a class="btn" href="#contact">Get in touch</a>
+              <div class="soc">
+                <a href="https://github.com/DeathSurvivor02" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+                <a href="https://www.linkedin.com/in/ean-bynoe" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+              </div>
+            </div>
+          </div>
+          <div class="code" aria-label="Profile summary written as code">
+            <div class="fn"><span>ean.ts</span><span>compiled</span></div>
+            <pre id="code"></pre>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <h2 data-hov class="side">About me</h2>
+        <div class="ab">
+          <p class="lit" id="lit"></p>
+          <div>
+            <p class="chips-lab">Tools I use most</p>
+            <ul class="chips" id="chips"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <h2 data-hov class="side">Experience</h2>
+        <div class="stack3d" id="exp"></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2 data-hov class="side">Projects</h2>
+        <div class="pgrid" id="proj"></div>
+        <p class="more">
+          <a href="https://github.com/DeathSurvivor02" target="_blank" rel="noopener noreferrer">See all my code on GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 class="say" id="say" aria-label="Say hi"></h2>
+        <div class="links" id="ct"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Designed and built by Ean Bynoe in Toronto.
+      <button class="replay" id="replay" type="button">Replay the intro</button>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
