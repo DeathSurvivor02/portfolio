@@ -14,9 +14,13 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 
 const letters = (el, txt) => {
-  el.innerHTML = [...txt]
-    .map((c) => (c === " " ? " " : `<i aria-hidden="true">${esc(c)}</i>`))
-    .join("");
+  el.innerHTML = txt
+    .split(" ")
+    .map(
+      (word) =>
+        `<span class="nw">${[...word].map((c) => `<i aria-hidden="true">${esc(c)}</i>`).join("")}</span>`
+    )
+    .join(" ");
   return [...el.querySelectorAll("i")];
 };
 
@@ -42,10 +46,15 @@ $("exp").innerHTML = PORTFOLIO_DATA.experience
   .join("");
 
 $("proj").innerHTML = PORTFOLIO_DATA.projects
-  .map(
-    (p) =>
-      `<article class="card pre" tabindex="0"><span class="k">${esc(p.what)}</span><h3 data-t="${esc(p.name)}">${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tags m">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></article>`
-  )
+  .map((p) => {
+    const links = [
+      p.live ? `<a class="live" href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live site</a>` : "",
+      p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : "",
+    ]
+      .filter(Boolean)
+      .join("");
+    return `<article class="card pre" tabindex="0"><span class="k">${esc(p.what)}</span><h3 data-t="${esc(p.name)}">${esc(p.name)}</h3><p>${esc(p.text)}</p><ul class="tags m">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>${links ? `<div class="plinks">${links}</div>` : ""}</article>`;
+  })
   .join("");
 
 $("ct").innerHTML = PORTFOLIO_DATA.links
@@ -355,7 +364,32 @@ if (reduce) {
   let timers = [];
   let running = false;
   const later = (f, ms) => timers.push(setTimeout(f, ms));
-  const G2 = "{}<>/=;:#&*01λ[]()=>";
+  const LANG_GLYPHS = ["TS", "C#", "PY", "JS", "SQL", "C++", "KT", "GO", "λ", "{}", "<>", "=>", "01", "::"];
+  const LANG_TOKENS = [
+    "TypeScript",
+    "Python",
+    "C# .NET",
+    "Java",
+    "Kotlin",
+    "SQL",
+    "C++",
+    "Dart",
+    "React",
+    "Node.js",
+    "async/await",
+    "SELECT *",
+    "fn main()",
+    "public class",
+    "const =>",
+    "interface {}",
+    "def init():",
+    "import *",
+    "docker run",
+    "git push",
+    "</>",
+    "{ ... }",
+  ];
+  const TOKEN_COLORS = ["var(--blue)", "var(--gold)", "var(--kw)", "var(--ok)"];
 
   const reveal = () => {
     const nav = document.querySelector("nav");
@@ -463,53 +497,62 @@ if (reduce) {
         height: r.height + "px",
         textAlign: "center",
       });
-      f.textContent = G2[Math.floor(Math.random() * G2.length)];
+      f.textContent = LANG_GLYPHS[Math.floor(Math.random() * LANG_GLYPHS.length)];
       ov.appendChild(f);
 
       const [sx0, sy0] = edge();
       const dx = sx0 - r.left;
       const dy = sy0 - r.top;
-      const delay = 250 + i * 90;
+      const delay = 200 + i * 85;
 
       anims.push(
         f.animate(
           [
             {
-              transform: `translate(${dx}px,${dy}px) rotate(${(Math.random() - 0.5) * 540}deg) scale(.25)`,
+              transform: `translate(${dx}px,${dy}px) rotate(${(Math.random() - 0.5) * 540}deg) scale(.35)`,
               opacity: 0,
               fontVariationSettings: '"wdth" 50, "wght" 100',
             },
-            { opacity: 1, offset: 0.2 },
+            { opacity: 1, offset: 0.18 },
             { transform: "none", opacity: 1, fontVariationSettings: '"wdth" 100, "wght" 760' },
           ],
-          { duration: 1000, delay, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" }
+          { duration: 1150, delay, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" }
         )
       );
 
       let k = 0;
       const scr = setInterval(() => {
         k++;
-        f.textContent = k > 15 + i ? ch : G2[Math.floor(Math.random() * G2.length)];
-        if (k > 15 + i) clearInterval(scr);
-      }, 70);
+        if (k > 16 + i) {
+          f.textContent = ch;
+          f.style.color = "";
+          clearInterval(scr);
+        } else {
+          f.textContent = LANG_GLYPHS[Math.floor(Math.random() * LANG_GLYPHS.length)];
+          f.style.color = TOKEN_COLORS[k % TOKEN_COLORS.length];
+        }
+      }, 65);
       timers.push(scr);
 
-      for (let b = 0; b < 3; b++) {
+      for (let b = 0; b < 5; b++) {
         const bt = document.createElement("span");
         bt.className = "bit";
-        bt.textContent = ["</>", "{ }", "=>", "01", "C#", "SQL", "::", "λ"][Math.floor(Math.random() * 8)];
+        bt.textContent = LANG_TOKENS[Math.floor(Math.random() * LANG_TOKENS.length)];
+        bt.style.color = TOKEN_COLORS[(i + b) % TOKEN_COLORS.length];
         ov.appendChild(bt);
         const [bx, by] = edge();
+        const jx = (Math.random() - 0.5) * 60;
+        const jy = (Math.random() - 0.5) * 60;
         const tx = r.left + r.width / 2;
         const ty = r.top + r.height / 2;
         anims.push(
           bt.animate(
             [
-              { transform: `translate(${bx}px,${by}px) scale(1.4)`, opacity: 0 },
-              { opacity: 0.9, offset: 0.3 },
-              { transform: `translate(${tx}px,${ty}px) scale(.2)`, opacity: 0 },
+              { transform: `translate(${bx}px,${by}px) rotate(${(Math.random() - 0.5) * 45}deg) scale(1.25)`, opacity: 0 },
+              { transform: `translate(${tx + jx}px,${ty + jy}px) rotate(${(Math.random() - 0.5) * 20}deg) scale(1)`, opacity: 0.95, offset: 0.55 },
+              { transform: `translate(${tx}px,${ty}px) scale(.15)`, opacity: 0 },
             ],
-            { duration: 900, delay: 100 + i * 80 + b * 90, easing: "cubic-bezier(.5,0,.3,1)", fill: "both" }
+            { duration: 1150, delay: 80 + i * 70 + b * 75, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" }
           )
         );
       }
@@ -531,7 +574,7 @@ if (reduce) {
       later(() => {
         finish();
       }, 380);
-    }, 250 + L.length * 90 + 1000);
+    }, 200 + L.length * 85 + 1150);
   };
 
   skip.addEventListener("click", finish);
