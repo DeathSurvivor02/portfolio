@@ -13,14 +13,14 @@
   <meta name="twitter:card" content="summary" />
   <script>
     try {
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && scrollY < 60) {
+      if (scrollY < 60) {
         document.documentElement.classList.add("intro");
         setTimeout(function () {
           document.documentElement.classList.remove("intro");
         }, 6500);
       }
     } catch {
-      /* matchMedia unavailable */
+      /* no intro */
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

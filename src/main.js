@@ -194,8 +194,6 @@ L.forEach((l, i) =>
 if (reduce) {
   words.forEach((w) => w.classList.add("on"));
   document.querySelector(".car").style.display = "none";
-  document.documentElement.classList.remove("intro");
-  $("replay").hidden = true;
   document.querySelectorAll(".card.pre").forEach((c) => c.classList.remove("pre"));
 } else {
   /* 2. kinetic line: types and deletes what he builds */
@@ -350,211 +348,6 @@ if (reduce) {
     { passive: true }
   );
 
-  /* opening sequence: code flies in from every side and assembles the name */
-  const root = document.documentElement;
-  const ov = $("intro");
-  const skip = $("skip");
-  let anims = [];
-  let timers = [];
-  let running = false;
-  const later = (f, ms) => timers.push(setTimeout(f, ms));
-  const G2 = "{}<>/=;:#&*01λ[]()=>";
-
-  const reveal = () => {
-    const nav = document.querySelector("nav");
-    nav.animate(
-      [{ transform: "translateY(-100%)", opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
-    );
-    document.querySelectorAll(".hrow > div:first-child > *").forEach((el, i) =>
-      el.animate(
-        [{ transform: "translateX(-80px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-        { duration: 800, delay: 120 + i * 110, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
-      )
-    );
-    document.querySelector(".hi").animate(
-      [{ transform: "translateY(20px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 600, easing: "ease-out", fill: "backwards" }
-    );
-    const cd = document.querySelector(".code");
-    const endT = getComputedStyle(cd).transform;
-    cd.animate(
-      [
-        { transform: "perspective(1000px) translateX(160px) rotateY(-40deg)", opacity: 0 },
-        { transform: endT === "none" ? "none" : endT, opacity: 1 },
-      ],
-      { duration: 1000, delay: 250, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
-    );
-    $("field").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: 300, fill: "backwards" });
-    $("name").animate(
-      [{ "--sx": 0, "--sy": 0 }, { "--sx": 1.5, "--sy": 1.5, offset: 0.45 }, { "--sx": 0, "--sy": 0 }],
-      { duration: 1100, easing: "cubic-bezier(.3,.7,.2,1)" }
-    );
-    later(typeCode, 700);
-  };
-
-  const finish = () => {
-    if (!running) return;
-    running = false;
-    anims.forEach((a) => {
-      try {
-        a.cancel();
-      } catch {
-        /* already finished */
-      }
-    });
-    timers.forEach(clearTimeout);
-    anims = [];
-    timers = [];
-    ov.querySelectorAll(".fly,.bit").forEach((n) => n.remove());
-    root.classList.remove("intro");
-    $("name").style.opacity = "";
-    skip.style.display = "none";
-    reveal();
-  };
-
-  const play = () => {
-    running = true;
-    scrollTo(0, 0);
-    root.classList.add("intro");
-    skip.style.display = "block";
-    codeEl.textContent = "";
-
-    const nm = $("name");
-    const cs = getComputedStyle(nm);
-    const W = innerWidth;
-    const H = innerHeight;
-    const pct = $("pct");
-
-    anims.push(
-      $("ln").animate(
-        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-        { duration: 1900, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }
-      )
-    );
-
-    const t0 = performance.now();
-    const cnt = () => {
-      if (!running) return;
-      const p = Math.min(1, (performance.now() - t0) / 1900);
-      pct.textContent = Math.round(p * 100) + "%";
-      if (p < 1) requestAnimationFrame(cnt);
-    };
-    cnt();
-
-    const edge = () => {
-      const s = Math.floor(Math.random() * 4);
-      if (s === 0) return [-200, Math.random() * H];
-      if (s === 1) return [W + 200, Math.random() * H];
-      if (s === 2) return [Math.random() * W, -200];
-      return [Math.random() * W, H + 200];
-    };
-
-    L.forEach((l, i) => {
-      const r = l.getBoundingClientRect();
-      const f = document.createElement("span");
-      f.className = "fly";
-      const ch = l.textContent;
-      Object.assign(f.style, {
-        font: cs.font,
-        lineHeight: cs.lineHeight,
-        letterSpacing: cs.letterSpacing,
-        fontVariationSettings: '"wdth" 100, "wght" 760',
-        left: r.left + "px",
-        top: r.top + "px",
-        width: r.width + "px",
-        height: r.height + "px",
-        textAlign: "center",
-      });
-      f.textContent = G2[Math.floor(Math.random() * G2.length)];
-      ov.appendChild(f);
-
-      const [sx0, sy0] = edge();
-      const dx = sx0 - r.left;
-      const dy = sy0 - r.top;
-      const delay = 250 + i * 90;
-
-      anims.push(
-        f.animate(
-          [
-            {
-              transform: `translate(${dx}px,${dy}px) rotate(${(Math.random() - 0.5) * 540}deg) scale(.25)`,
-              opacity: 0,
-              fontVariationSettings: '"wdth" 50, "wght" 100',
-            },
-            { opacity: 1, offset: 0.2 },
-            { transform: "none", opacity: 1, fontVariationSettings: '"wdth" 100, "wght" 760' },
-          ],
-          { duration: 1000, delay, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" }
-        )
-      );
-
-      let k = 0;
-      const scr = setInterval(() => {
-        k++;
-        f.textContent = k > 15 + i ? ch : G2[Math.floor(Math.random() * G2.length)];
-        if (k > 15 + i) clearInterval(scr);
-      }, 70);
-      timers.push(scr);
-
-      for (let b = 0; b < 3; b++) {
-        const bt = document.createElement("span");
-        bt.className = "bit";
-        bt.textContent = ["</>", "{ }", "=>", "01", "C#", "SQL", "::", "λ"][Math.floor(Math.random() * 8)];
-        ov.appendChild(bt);
-        const [bx, by] = edge();
-        const tx = r.left + r.width / 2;
-        const ty = r.top + r.height / 2;
-        anims.push(
-          bt.animate(
-            [
-              { transform: `translate(${bx}px,${by}px) scale(1.4)`, opacity: 0 },
-              { opacity: 0.9, offset: 0.3 },
-              { transform: `translate(${tx}px,${ty}px) scale(.2)`, opacity: 0 },
-            ],
-            { duration: 900, delay: 100 + i * 80 + b * 90, easing: "cubic-bezier(.5,0,.3,1)", fill: "both" }
-          )
-        );
-      }
-    });
-
-    later(() => {
-      if (!running) return;
-      const a = ov.animate(
-        [{ backgroundColor: getComputedStyle(document.body).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }],
-        { duration: 400, fill: "forwards" }
-      );
-      anims.push(a);
-      later(() => {
-        $("name").style.opacity = "1";
-      }, 10);
-      later(() => {
-        ov.querySelectorAll(".fly").forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }));
-      }, 120);
-      later(() => {
-        finish();
-      }, 380);
-    }, 250 + L.length * 90 + 1000);
-  };
-
-  skip.addEventListener("click", finish);
-  addEventListener("keydown", (e) => {
-    if (running && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      finish();
-    }
-  });
-  $("replay").addEventListener("click", () => {
-    if (!running) play();
-  });
-
-  if (root.classList.contains("intro")) {
-    const go = () => {
-      if (!running && root.classList.contains("intro")) play();
-    };
-    (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve()).then(go);
-  }
-
   /* 5. cards swing in, project names decode on hover */
   const io = new IntersectionObserver(
     (es) =>
@@ -599,4 +392,210 @@ if (reduce) {
     c.addEventListener("pointerenter", go);
     c.addEventListener("focus", go);
   });
+}
+
+/* opening sequence: code flies in from every side and assembles the name.
+   Plays for every visitor, reduced motion included; Skip and Replay still work. */
+const root = document.documentElement;
+const ov = $("intro");
+const skip = $("skip");
+let anims = [];
+let timers = [];
+let running = false;
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+const G2 = "{}<>/=;:#&*01λ[]()=>";
+
+const reveal = () => {
+  const nav = document.querySelector("nav");
+  nav.animate(
+    [{ transform: "translateY(-100%)", opacity: 0 }, { transform: "none", opacity: 1 }],
+    { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+  );
+  document.querySelectorAll(".hrow > div:first-child > *").forEach((el, i) =>
+    el.animate(
+      [{ transform: "translateX(-80px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+      { duration: 800, delay: 120 + i * 110, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+    )
+  );
+  document.querySelector(".hi").animate(
+    [{ transform: "translateY(20px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+    { duration: 600, easing: "ease-out", fill: "backwards" }
+  );
+  const cd = document.querySelector(".code");
+  const endT = getComputedStyle(cd).transform;
+  cd.animate(
+    [
+      { transform: "perspective(1000px) translateX(160px) rotateY(-40deg)", opacity: 0 },
+      { transform: endT === "none" ? "none" : endT, opacity: 1 },
+    ],
+    { duration: 1000, delay: 250, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+  );
+  $("field").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: 300, fill: "backwards" });
+  $("name").animate(
+    [{ "--sx": 0, "--sy": 0 }, { "--sx": 1.5, "--sy": 1.5, offset: 0.45 }, { "--sx": 0, "--sy": 0 }],
+    { duration: 1100, easing: "cubic-bezier(.3,.7,.2,1)" }
+  );
+  later(typeCode, 700);
+};
+
+const finish = () => {
+  if (!running) return;
+  running = false;
+  anims.forEach((a) => {
+    try {
+      a.cancel();
+    } catch {
+      /* already finished */
+    }
+  });
+  timers.forEach(clearTimeout);
+  anims = [];
+  timers = [];
+  ov.querySelectorAll(".fly,.bit").forEach((n) => n.remove());
+  root.classList.remove("intro");
+  $("name").style.opacity = "";
+  skip.style.display = "none";
+  reveal();
+};
+
+const play = () => {
+  running = true;
+  scrollTo(0, 0);
+  root.classList.add("intro");
+  skip.style.display = "block";
+  codeEl.textContent = "";
+
+  const nm = $("name");
+  const cs = getComputedStyle(nm);
+  const W = innerWidth;
+  const H = innerHeight;
+  const pct = $("pct");
+
+  anims.push(
+    $("ln").animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: 1900, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }
+    )
+  );
+
+  const t0 = performance.now();
+  const cnt = () => {
+    if (!running) return;
+    const p = Math.min(1, (performance.now() - t0) / 1900);
+    pct.textContent = Math.round(p * 100) + "%";
+    if (p < 1) requestAnimationFrame(cnt);
+  };
+  cnt();
+
+  const edge = () => {
+    const s = Math.floor(Math.random() * 4);
+    if (s === 0) return [-200, Math.random() * H];
+    if (s === 1) return [W + 200, Math.random() * H];
+    if (s === 2) return [Math.random() * W, -200];
+    return [Math.random() * W, H + 200];
+  };
+
+  L.forEach((l, i) => {
+    const r = l.getBoundingClientRect();
+    const f = document.createElement("span");
+    f.className = "fly";
+    const ch = l.textContent;
+    Object.assign(f.style, {
+      font: cs.font,
+      lineHeight: cs.lineHeight,
+      letterSpacing: cs.letterSpacing,
+      fontVariationSettings: '"wdth" 100, "wght" 760',
+      left: r.left + "px",
+      top: r.top + "px",
+      width: r.width + "px",
+      height: r.height + "px",
+      textAlign: "center",
+    });
+    f.textContent = G2[Math.floor(Math.random() * G2.length)];
+    ov.appendChild(f);
+
+    const [sx0, sy0] = edge();
+    const dx = sx0 - r.left;
+    const dy = sy0 - r.top;
+    const delay = 250 + i * 90;
+
+    anims.push(
+      f.animate(
+        [
+          {
+            transform: `translate(${dx}px,${dy}px) rotate(${(Math.random() - 0.5) * 540}deg) scale(.25)`,
+            opacity: 0,
+            fontVariationSettings: '"wdth" 50, "wght" 100',
+          },
+          { opacity: 1, offset: 0.2 },
+          { transform: "none", opacity: 1, fontVariationSettings: '"wdth" 100, "wght" 760' },
+        ],
+        { duration: 1000, delay, easing: "cubic-bezier(.2,.9,.25,1)", fill: "both" }
+      )
+    );
+
+    let k = 0;
+    const scr = setInterval(() => {
+      k++;
+      f.textContent = k > 15 + i ? ch : G2[Math.floor(Math.random() * G2.length)];
+      if (k > 15 + i) clearInterval(scr);
+    }, 70);
+    timers.push(scr);
+
+    for (let b = 0; b < 3; b++) {
+      const bt = document.createElement("span");
+      bt.className = "bit";
+      bt.textContent = ["</>", "{ }", "=>", "01", "C#", "SQL", "::", "λ"][Math.floor(Math.random() * 8)];
+      ov.appendChild(bt);
+      const [bx, by] = edge();
+      const tx = r.left + r.width / 2;
+      const ty = r.top + r.height / 2;
+      anims.push(
+        bt.animate(
+          [
+            { transform: `translate(${bx}px,${by}px) scale(1.4)`, opacity: 0 },
+            { opacity: 0.9, offset: 0.3 },
+            { transform: `translate(${tx}px,${ty}px) scale(.2)`, opacity: 0 },
+          ],
+          { duration: 900, delay: 100 + i * 80 + b * 90, easing: "cubic-bezier(.5,0,.3,1)", fill: "both" }
+        )
+      );
+    }
+  });
+
+  later(() => {
+    if (!running) return;
+    const a = ov.animate(
+      [{ backgroundColor: getComputedStyle(document.body).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }],
+      { duration: 400, fill: "forwards" }
+    );
+    anims.push(a);
+    later(() => {
+      $("name").style.opacity = "1";
+    }, 10);
+    later(() => {
+      ov.querySelectorAll(".fly").forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }));
+    }, 120);
+    later(() => {
+      finish();
+    }, 380);
+  }, 250 + L.length * 90 + 1000);
+};
+
+skip.addEventListener("click", finish);
+addEventListener("keydown", (e) => {
+  if (running && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    finish();
+  }
+});
+$("replay").addEventListener("click", () => {
+  if (!running) play();
+});
+
+if (root.classList.contains("intro")) {
+  const go = () => {
+    if (!running && root.classList.contains("intro")) play();
+  };
+  (document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve()).then(go);
 }
