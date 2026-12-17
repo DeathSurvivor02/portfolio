@@ -105,6 +105,92 @@ lit.innerHTML = PORTFOLIO_DATA.about
   .join(" ");
 const words = [...lit.querySelectorAll("span")];
 
+/* 1. hero name: letters swell near the cursor, extrusion leans away.
+   Runs even with reduced motion on: it is small, local and follows the pointer. */
+const hero = $("hero");
+const name = $("name");
+let px = null;
+let py = null;
+let raf = 0;
+let sx = 0;
+let sy = 0;
+const cur = L.map(() => ({ w: 100, g: 760 }));
+
+const step = () => {
+  raf = 0;
+  let mv = false;
+  const R = Math.max(220, innerWidth * 0.26);
+
+  L.forEach((l, i) => {
+    let tw = 100;
+    let tg = 760;
+    if (px !== null) {
+      const b = l.getBoundingClientRect();
+      const d = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py);
+      const t = Math.max(0, 1 - d / R);
+      const e = t * t * (3 - 2 * t);
+      tw = 66 + 84 * e;
+      tg = 280 + 620 * e;
+    }
+    const c = cur[i];
+    c.w += (tw - c.w) * 0.18;
+    c.g += (tg - c.g) * 0.18;
+    if (Math.abs(tw - c.w) > 0.3 || Math.abs(tg - c.g) > 0.8) mv = true;
+    l.style.fontVariationSettings = `"wdth" ${c.w.toFixed(1)}, "wght" ${c.g.toFixed(0)}`;
+  });
+
+  let tx = 0;
+  let ty = 0;
+  if (px !== null) {
+    const r = name.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      tx = Math.max(-1.5, Math.min(1.5, ((r.left + r.width / 2 - px) / r.width) * 3));
+      ty = Math.max(-1.5, Math.min(1.5, ((r.top + r.height / 2 - py) / r.height) * 3));
+    }
+  }
+  sx += (tx - sx) * 0.15;
+  sy += (ty - sy) * 0.15;
+  if (Math.abs(tx - sx) > 0.01 || Math.abs(ty - sy) > 0.01) mv = true;
+
+  name.style.setProperty("--sx", sx.toFixed(3));
+  name.style.setProperty("--sy", sy.toFixed(3));
+  if (mv) raf = requestAnimationFrame(step);
+};
+
+const kick = () => {
+  if (!raf) raf = requestAnimationFrame(step);
+};
+
+hero.addEventListener("pointermove", (e) => {
+  px = e.clientX;
+  py = e.clientY;
+  if (!reduce) {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", e.clientX - r.left + "px");
+    hero.style.setProperty("--my", e.clientY - r.top + "px");
+  }
+  kick();
+});
+hero.addEventListener("pointerdown", (e) => {
+  px = e.clientX;
+  py = e.clientY;
+  kick();
+});
+hero.addEventListener("pointerleave", () => {
+  px = py = null;
+  kick();
+});
+
+L.forEach((l, i) =>
+  l.animate(
+    [
+      { fontVariationSettings: '"wdth" 50, "wght" 100', opacity: 0, transform: "translateY(.2em)" },
+      { fontVariationSettings: '"wdth" 100, "wght" 760', opacity: 1, transform: "none" },
+    ],
+    { duration: 900, delay: 150 + i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+  )
+);
+
 if (reduce) {
   words.forEach((w) => w.classList.add("on"));
   document.querySelector(".car").style.display = "none";
@@ -112,89 +198,6 @@ if (reduce) {
   $("replay").hidden = true;
   document.querySelectorAll(".card.pre").forEach((c) => c.classList.remove("pre"));
 } else {
-  /* 1. hero name: letters swell near the cursor, extrusion leans away */
-  const hero = $("hero");
-  const name = $("name");
-  let px = null;
-  let py = null;
-  let raf = 0;
-  let sx = 0;
-  let sy = 0;
-  const cur = L.map(() => ({ w: 100, g: 760 }));
-
-  const step = () => {
-    raf = 0;
-    let mv = false;
-    const R = Math.max(220, innerWidth * 0.26);
-
-    L.forEach((l, i) => {
-      let tw = 100;
-      let tg = 760;
-      if (px !== null) {
-        const b = l.getBoundingClientRect();
-        const d = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py);
-        const t = Math.max(0, 1 - d / R);
-        const e = t * t * (3 - 2 * t);
-        tw = 66 + 84 * e;
-        tg = 280 + 620 * e;
-      }
-      const c = cur[i];
-      c.w += (tw - c.w) * 0.18;
-      c.g += (tg - c.g) * 0.18;
-      if (Math.abs(tw - c.w) > 0.3 || Math.abs(tg - c.g) > 0.8) mv = true;
-      l.style.fontVariationSettings = `"wdth" ${c.w.toFixed(1)}, "wght" ${c.g.toFixed(0)}`;
-    });
-
-    let tx = 0;
-    let ty = 0;
-    if (px !== null) {
-      const r = name.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) {
-        tx = Math.max(-1.5, Math.min(1.5, ((r.left + r.width / 2 - px) / r.width) * 3));
-        ty = Math.max(-1.5, Math.min(1.5, ((r.top + r.height / 2 - py) / r.height) * 3));
-      }
-    }
-    sx += (tx - sx) * 0.15;
-    sy += (ty - sy) * 0.15;
-    if (Math.abs(tx - sx) > 0.01 || Math.abs(ty - sy) > 0.01) mv = true;
-
-    name.style.setProperty("--sx", sx.toFixed(3));
-    name.style.setProperty("--sy", sy.toFixed(3));
-    if (mv) raf = requestAnimationFrame(step);
-  };
-
-  const kick = () => {
-    if (!raf) raf = requestAnimationFrame(step);
-  };
-
-  hero.addEventListener("pointermove", (e) => {
-    px = e.clientX;
-    py = e.clientY;
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", e.clientX - r.left + "px");
-    hero.style.setProperty("--my", e.clientY - r.top + "px");
-    kick();
-  });
-  hero.addEventListener("pointerdown", (e) => {
-    px = e.clientX;
-    py = e.clientY;
-    kick();
-  });
-  hero.addEventListener("pointerleave", () => {
-    px = py = null;
-    kick();
-  });
-
-  L.forEach((l, i) =>
-    l.animate(
-      [
-        { fontVariationSettings: '"wdth" 50, "wght" 100', opacity: 0, transform: "translateY(.2em)" },
-        { fontVariationSettings: '"wdth" 100, "wght" 760', opacity: 1, transform: "none" },
-      ],
-      { duration: 900, delay: 150 + i * 60, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
-    )
-  );
-
   /* 2. kinetic line: types and deletes what he builds */
   const list = PORTFOLIO_DATA.buildTargets;
   const wEl = $("word");
