@@ -85,66 +85,34 @@ const ValorantDemo = () => {
   );
 };
 
-// ─── SiteLine: inventory ledger ─────────────────────────────────────────────
-
-const stores = ["STR-042 Toronto", "STR-109 Mississauga", "STR-074 Vaughan", "STR-018 Scarborough"];
+// ─── SiteLine: interactive rollout dashboard preview ─────────────────────────
 
 const SitelineDemo = () => {
-  const nextId = useRef(3);
-  const [total, setTotal] = useState(1428);
-  const [rows, setRows] = useState([
-    { id: 0, store: "STR-042 Toronto", sku: "YM-88412", delta: 24 },
-    { id: 1, store: "STR-109 Mississauga", sku: "YM-30914", delta: -6 },
-    { id: 2, store: "STR-018 Scarborough", sku: "YM-55201", delta: 12 },
-  ]);
-
-  const addBatch = () => {
-    const delta = randomInt(2, 19);
-    const row = {
-      id: nextId.current++,
-      store: stores[randomInt(0, stores.length - 1)],
-      sku: `YM-${randomInt(10000, 99999)}`,
-      delta,
-    };
-    setTotal((t) => t + delta);
-    setRows((prev) => [row, ...prev].slice(0, 4));
-  };
-
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={addBatch} className="btn btn-primary btn-sm font-mono">
-          <Play />
-          Import transfer batch
-        </button>
-        <p className="text-sm text-muted" aria-live="polite">
-          Units tracked: <span className="font-mono font-medium text-fg">{total.toLocaleString()}</span>
+        <p className="text-xs text-muted">
+          Interactive 60-30-10 Glass &amp; Solid preview (Overview, Store Directory, 4-5-4 Calendar, Compliance, Settings).
         </p>
+        <a
+          href="/siteline-demo.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-primary btn-sm font-mono"
+        >
+          <Play />
+          Open Fullscreen Demo
+        </a>
       </div>
 
-      <Panel className="!p-0 overflow-x-auto">
-        <table className="w-full text-left text-xs">
-          <thead>
-            <tr className="text-subtle">
-              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line">Store</th>
-              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line">SKU</th>
-              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line text-right">Change</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id} className="text-fg">
-                <td className="px-4 py-2 whitespace-nowrap">{row.store}</td>
-                <td className="px-4 py-2 text-muted">{row.sku}</td>
-                <td className={`px-4 py-2 text-right whitespace-nowrap ${row.delta > 0 ? "text-ok" : "text-accent-2"}`}>
-                  {row.delta > 0 ? "+" : "−"}
-                  {Math.abs(row.delta)} units
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Panel>
+      <div className="rounded-xl border border-line overflow-hidden bg-bg">
+        <iframe
+          src="/siteline-demo.html"
+          title="SiteLine Interactive Dashboard Demo"
+          className="w-full h-[540px] border-0"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 };

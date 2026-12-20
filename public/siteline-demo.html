@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteLine — 60-30-10 Glass &amp; Solid UI</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body id="app-body" class="antialiased m-0 p-0 transition-colors min-h-screen relative overflow-x-hidden">
+  <!-- Ambient Backdrop Blobs (subtle color depth for Glass mode) -->
+  <div id="ambient-layer" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-opacity duration-300">
+    <div id="blob-1" class="absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl opacity-45"></div>
+    <div id="blob-2" class="absolute top-1/3 right-0 w-[28rem] h-[28rem] rounded-full blur-3xl opacity-35"></div>
+    <div id="blob-3" class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full blur-3xl opacity-30"></div>
+  </div>
+
+  <div class="min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar (Unified Scale: p-4, gap-4, rounded-lg nav) -->
+    <aside id="app-sidebar" class="w-full md:w-60 shrink-0 p-4 flex md:flex-col justify-between gap-4 border-b md:border-b-0 md:border-r transition-all">
+      <div class="space-y-4 w-full">
+        <div class="flex items-center justify-between md:block">
+          <div class="flex items-center gap-3">
+            <div id="brand-badge" class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs">SL</div>
+            <div>
+              <div id="brand-title" class="text-sm font-semibold tracking-tight">SiteLine</div>
+              <div id="brand-sub" class="text-xs">Rollout Manager</div>
+            </div>
+          </div>
+          <span id="mobile-tag" class="md:hidden text-xs px-2.5 py-1 rounded-lg border">Unified</span>
+        </div>
+
+        <nav class="flex md:flex-col gap-1 overflow-x-auto whitespace-nowrap pb-1 md:pb-0" aria-label="Main navigation">
+          <button data-tab="overview" class="nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+            Overview
+          </button>
+          <button data-tab="stores" class="nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+            Store Directory
+          </button>
+          <button data-tab="calendar" class="nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+            4-5-4 Calendar (Inline)
+          </button>
+          <button data-tab="compliance" class="nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+            Landlord Compliance (Inline)
+          </button>
+          <button data-tab="settings" class="nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors">
+            Settings
+          </button>
+        </nav>
+      </div>
+
+      <!-- 60-30-10 Spec -->
+      <div id="swatch-box" class="hidden md:block pt-4 border-t space-y-2 text-xs">
+        <div id="swatch-title" class="font-medium uppercase tracking-wider">60-30-10 Rule</div>
+        <div id="palette-swatches" class="space-y-1.5"></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace (Unified Scale: p-4 md:p-6, space-y-4) -->
+    <main class="flex-1 min-w-0 p-4 md:p-6 space-y-4">
+      <!-- Top Header Bar -->
+      <header id="top-header" class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b">
+        <div>
+          <h1 id="page-title" class="text-lg font-semibold">Overview</h1>
+          <p id="page-subtitle" class="text-xs">Unified 1-scale layout — Glass &amp; Solid modes, zero pop-outs</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="theme-pill-btn" data-jump="settings" class="text-xs px-3 py-1.5 rounded-lg border font-medium transition-colors">
+            Theme: Lavender · Light · Glass
+          </button>
+          <button id="primary-cta" class="text-xs px-3 py-1.5 rounded-lg text-white font-medium transition-colors">
+            + Add Store
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel space-y-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <button data-jump="stores" class="surface-card text-left border rounded-xl p-4 transition-all">
+            <div class="muted-text text-xs font-medium">Grand Open / Live</div>
+            <div class="text-2xl font-semibold tabular-nums mt-1">7</div>
+            <div id="kpi-live-sub" class="text-xs font-medium mt-1">58% On Track</div>
+          </button>
+          <button data-jump="stores" class="surface-card text-left border rounded-xl p-4 transition-all">
+            <div class="muted-text text-xs font-medium">In Progress</div>
+            <div class="text-2xl font-semibold tabular-nums mt-1">4</div>
+            <div id="kpi-prog-sub" class="text-xs font-medium mt-1">Staging &amp; Cabling</div>
+          </button>
+          <button data-jump="compliance" class="surface-card text-left border rounded-xl p-4 transition-all">
+            <div class="muted-text text-xs font-medium">At Risk / Attention</div>
+            <div class="text-2xl font-semibold tabular-nums text-rose-500 mt-1">1</div>
+            <div class="muted-text text-xs mt-1">Pending Landlord COI</div>
+          </button>
+          <button data-jump="calendar" class="surface-card text-left border rounded-xl p-4 transition-all">
+            <div class="muted-text text-xs font-medium">Field Work This Week</div>
+            <div class="text-2xl font-semibold tabular-nums mt-1">5</div>
+            <div id="kpi-cal-sub" class="text-xs font-medium mt-1">Week 42 · Inline Calendar</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="surface-card lg:col-span-2 border rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Progress by Lifecycle Stage</h2>
+              <button id="open-dir-link" data-jump="stores" class="text-xs hover:underline font-medium">Open Store Directory</button>
+            </div>
+            <div class="space-y-3 text-xs pt-1">
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Grand Open</span><span class="muted-text tabular-nums">7 stores</span></div>
+                <div class="track-bg w-full h-2 rounded-full overflow-hidden"><div id="bar-done" class="h-full rounded-full" style="width: 58%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">IT Staging &amp; Telecom</span><span class="muted-text tabular-nums">2 stores</span></div>
+                <div class="track-bg w-full h-2 rounded-full overflow-hidden"><div id="bar-staging" class="h-full rounded-full" style="width: 22%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Low-Voltage &amp; Power Poles</span><span class="muted-text tabular-nums">2 stores</span></div>
+                <div class="track-bg w-full h-2 rounded-full overflow-hidden"><div id="bar-lv" class="h-full rounded-full" style="width: 18%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="font-medium">Site Survey</span><span class="muted-text tabular-nums">1 store</span></div>
+                <div class="track-bg w-full h-2 rounded-full overflow-hidden"><div id="bar-survey" class="h-full rounded-full" style="width: 10%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card border rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold">Needs Attention</h2>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 border border-rose-400/30 font-medium">2 items</span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="sub-card p-3 rounded-lg border space-y-1">
+                <div class="flex justify-between"><span class="font-semibold">6142 · Indigo Grove</span><span class="text-rose-500 font-medium">At Risk</span></div>
+                <div class="muted-text">Landlord COI threshold pending review</div>
+              </div>
+              <div class="sub-card p-3 rounded-lg border space-y-1">
+                <div class="flex justify-between"><span class="font-semibold">6302 · Maven &amp; Vale</span><span id="sched-badge" class="font-medium">Scheduled</span></div>
+                <div class="muted-text">Cat6 pull scheduled for Week 42</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STORE DIRECTORY -->
+      <section id="tab-stores" class="tab-panel hidden space-y-4">
+        <div class="surface-card border rounded-xl p-4 flex flex-wrap items-center gap-3">
+          <input id="store-search" type="text" placeholder="Search store number, banner, or city..." class="input-field flex-1 min-w-[180px] text-xs px-3 py-1.5 rounded-lg border focus:outline-none" />
+          <select id="banner-filter" class="input-field text-xs px-3 py-1.5 rounded-lg border">
+            <option value="ALL">All Banners</option>
+            <option value="IG">Indigo Grove (IG)</option>
+            <option value="RL">Rosalind (RL)</option>
+            <option value="MV">Maven &amp; Vale (MV)</option>
+            <option value="NPT">Northpoint (NPT)</option>
+            <option value="AN">Avenue Nine (AN)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="surface-card lg:col-span-2 border rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr id="store-thead-row" class="border-b">
+                    <th class="py-3 px-4 font-medium">Store</th>
+                    <th class="py-3 px-4 font-medium">Banner</th>
+                    <th class="py-3 px-4 font-medium">Location</th>
+                    <th class="py-3 px-4 font-medium">Stage</th>
+                    <th class="py-3 px-4 font-medium">Health</th>
+                  </tr>
+                </thead>
+                <tbody id="store-tbody" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside id="store-detail" class="surface-card border rounded-xl p-4 space-y-3 text-xs"></aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: INLINE 4-5-4 CALENDAR -->
+      <section id="tab-calendar" class="tab-panel hidden space-y-4">
+        <div class="surface-card border rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold">Fiscal Week 42 · Embedded View</div>
+            <div class="muted-text text-xs">Renders inside the main workspace instead of opening a separate Window</div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button class="input-field px-3 py-1.5 rounded-lg border">Prev Week</button>
+            <button class="input-field px-3 py-1.5 rounded-lg border">Next Week</button>
+          </div>
+        </div>
+
+        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs"></div>
+      </section>
+
+      <!-- TAB 4: INLINE LANDLORD COMPLIANCE -->
+      <section id="tab-compliance" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+          <div class="surface-card lg:col-span-2 border rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr id="comp-thead-row" class="border-b">
+                    <th class="py-3 px-4 font-medium">Property</th>
+                    <th class="py-3 px-4 font-medium">Region</th>
+                    <th class="py-3 px-4 font-medium">Outreach</th>
+                    <th class="py-3 px-4 font-medium">COI / Union</th>
+                  </tr>
+                </thead>
+                <tbody id="compliance-tbody" class="divide-y"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="surface-card border rounded-xl p-4 space-y-3">
+            <div class="text-sm font-semibold">Inline Property Editor</div>
+            <div class="space-y-2">
+              <label class="muted-text block">Property Name</label>
+              <input type="text" value="Harborview Commons" class="input-field w-full px-3 py-1.5 rounded-lg border" />
+              <label class="muted-text block">Contact Email</label>
+              <input type="text" value="ops@harborview.example" class="input-field w-full px-3 py-1.5 rounded-lg border" />
+              <label class="muted-text block">Phone</label>
+              <input type="text" value="201-555-0148" class="input-field w-full px-3 py-1.5 rounded-lg border" />
+            </div>
+            <button id="save-rule-btn" class="w-full py-1.5 rounded-lg text-white font-medium transition-colors">
+              Save Compliance Rule
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SETTINGS -->
+      <section id="tab-settings" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <!-- Appearance & Theme -->
+          <div class="surface-card border rounded-xl p-4 space-y-4">
+            <div>
+              <h2 class="text-sm font-semibold">Appearance &amp; Theme</h2>
+              <p class="muted-text">Choose a 60-30-10 color palette, Light/Dark mode, and Glass/Solid surface model.</p>
+            </div>
+
+            <div class="space-y-2">
+              <div class="font-medium">Color Scheme (60-30-10)</div>
+              <div id="scheme-bar" class="flex flex-wrap rounded-lg border p-1 gap-1">
+                <button data-scheme="lavender" class="scheme-btn px-3 py-1.5 rounded-md font-medium transition-colors">Lavender &amp; Coral</button>
+                <button data-scheme="sunlit" class="scheme-btn px-3 py-1.5 rounded-md font-medium transition-colors">Sunlit Amber &amp; Rose</button>
+                <button data-scheme="plum" class="scheme-btn px-3 py-1.5 rounded-md font-medium transition-colors">Royal Plum &amp; Gold</button>
+                <button data-scheme="terracotta" class="scheme-btn px-3 py-1.5 rounded-md font-medium transition-colors">Terracotta &amp; Sage</button>
+                <button data-scheme="cobalt" class="scheme-btn px-3 py-1.5 rounded-md font-medium transition-colors">Emerald &amp; Blue</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-2">
+                <div class="font-medium">Mode</div>
+                <div id="mode-bar" class="inline-flex rounded-lg border p-1 gap-1">
+                  <button data-mode="light" class="mode-btn px-3 py-1.5 rounded-md font-medium transition-colors">Light</button>
+                  <button data-mode="dark" class="mode-btn px-3 py-1.5 rounded-md font-medium transition-colors">Dark</button>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="font-medium">Surface Model</div>
+                <div id="surface-bar" class="inline-flex rounded-lg border p-1 gap-1">
+                  <button data-surface="glass" class="surface-btn px-3 py-1.5 rounded-md font-medium transition-colors">Glass</button>
+                  <button data-surface="solid" class="surface-btn px-3 py-1.5 rounded-md font-medium transition-colors">Solid</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other Preferences (TBD) -->
+          <div class="surface-card border rounded-xl p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold">Workspace Preferences</h2>
+                <p class="muted-text">Additional application settings (TBD)</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full border text-xs font-medium opacity-80">TBD</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="sub-card p-3 rounded-lg border flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-medium">Default Startup View</div>
+                  <div class="muted-text">Choose which tab opens on launch (Overview, Stores, Calendar)</div>
+                </div>
+                <select class="input-field px-3 py-1.5 rounded-lg border">
+                  <option>Overview</option>
+                  <option>Store Directory</option>
+                  <option>4-5-4 Calendar</option>
+                </select>
+              </div>
+
+              <div class="sub-card p-3 rounded-lg border flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-medium">Fiscal Calendar Region</div>
+                  <div class="muted-text">4-5-4 NRF week alignment and holiday rules (TBD)</div>
+                </div>
+                <select class="input-field px-3 py-1.5 rounded-lg border">
+                  <option>US / CA (4-5-4)</option>
+                  <option>Custom (TBD)</option>
+                </select>
+              </div>
+
+              <div class="sub-card p-3 rounded-lg border flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-medium">Notifications &amp; Database Sync</div>
+                  <div class="muted-text">Real-time alerts, auto-save intervals, and export defaults (TBD)</div>
+                </div>
+                <span class="muted-text font-medium">Placeholder</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const themes = {
+      lavender: {
+        blobs: ['#E9D5FF', '#FED7AA', '#FECDD3'],
+        light: {
+          body: 'bg-[#FFF9F5] text-[#2E1049]',
+          sidebarSolid: 'bg-gradient-to-b from-purple-100 via-violet-50 to-rose-100 border-purple-200 text-[#2E1049]',
+          sidebarGlass: 'bg-purple-100/55 backdrop-blur-xl border-white/70 text-[#2E1049] shadow-lg shadow-purple-900/5',
+          cardSolid: 'bg-white border-orange-200/80 text-[#2E1049] shadow-sm',
+          cardGlass: 'bg-white/60 backdrop-blur-xl border-white/75 text-[#2E1049] shadow-lg shadow-purple-900/5',
+          subCardSolid: 'bg-purple-50/60 border-purple-200',
+          subCardGlass: 'bg-white/50 backdrop-blur-md border-white/70',
+          brandSub: 'text-purple-800/75',
+          brandBadge: 'bg-purple-200/80 border-purple-300 text-purple-900',
+          navActive: 'bg-white/90 text-[#2E1049] border-l-2 border-purple-500 shadow-sm',
+          navIdle: 'text-purple-900/75 hover:bg-white/50',
+          muted: 'text-[#7C4D6B]',
+          input: 'bg-white/65 border-orange-200/90 text-[#2E1049]',
+          thead: 'bg-orange-50/60 border-orange-200/80 text-[#7C4D6B]',
+          divide: 'divide-orange-100/80',
+          track: 'bg-orange-100/70',
+          primaryBtn: 'bg-orange-500 hover:bg-orange-600',
+          secondaryBtn: 'bg-purple-600 hover:bg-purple-700',
+          accentText: 'text-purple-700',
+          okText: 'text-emerald-700',
+          okBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          accentCard: 'bg-purple-100/60 border-purple-200 text-purple-950',
+          okCard: 'bg-emerald-100/60 border-emerald-200 text-emerald-950',
+          barOk: 'bg-emerald-500',
+          barAccent: 'bg-purple-400',
+          swatches: [['#FFF9F5', 'Warm Ivory'], ['#F3E8FF', 'Lavender'], ['#F97316', 'Coral'], ['#10B981', 'Emerald']]
+        },
+        dark: {
+          body: 'bg-[#1D0F2E] text-[#FDF4FF]',
+          sidebarSolid: 'bg-[#150924] border-purple-900 text-[#FDF4FF]',
+          sidebarGlass: 'bg-purple-950/55 backdrop-blur-xl border-purple-300/15 text-[#FDF4FF] shadow-xl shadow-black/25',
+          cardSolid: 'bg-[#28153E] border-purple-800/80 text-[#FDF4FF] shadow-sm',
+          cardGlass: 'bg-purple-900/30 backdrop-blur-xl border-purple-200/15 text-[#FDF4FF] shadow-xl shadow-black/20',
+          subCardSolid: 'bg-[#331C4F] border-purple-700/70',
+          subCardGlass: 'bg-purple-800/25 backdrop-blur-md border-purple-200/15',
+          brandSub: 'text-purple-300',
+          brandBadge: 'bg-purple-500/25 border-purple-400/40 text-purple-200',
+          navActive: 'bg-purple-500/25 text-white border-l-2 border-orange-400',
+          navIdle: 'text-purple-300 hover:bg-purple-500/15',
+          muted: 'text-purple-300/85',
+          input: 'bg-purple-950/55 border-purple-400/25 text-[#FDF4FF]',
+          thead: 'bg-purple-950/45 border-purple-400/20 text-purple-300',
+          divide: 'divide-purple-300/15',
+          track: 'bg-purple-950/70',
+          primaryBtn: 'bg-orange-500 hover:bg-orange-600',
+          secondaryBtn: 'bg-purple-600 hover:bg-purple-500',
+          accentText: 'text-orange-300',
+          okText: 'text-emerald-300',
+          okBadge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          accentCard: 'bg-purple-500/20 border-purple-400/30 text-purple-100',
+          okCard: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-100',
+          barOk: 'bg-emerald-400',
+          barAccent: 'bg-orange-400',
+          swatches: [['#150924', 'Deep Plum'], ['#28153E', 'Violet Card'], ['#F97316', 'Coral'], ['#34D399', 'Emerald']]
+        }
+      },
+      sunlit: {
+        blobs: ['#FDE68A', '#FECDD3', '#FED7AA'],
+        light: {
+          body: 'bg-[#FFFBEB] text-[#451A03]',
+          sidebarSolid: 'bg-gradient-to-b from-amber-100 via-orange-50 to-rose-100 border-amber-200 text-[#451A03]',
+          sidebarGlass: 'bg-amber-100/50 backdrop-blur-xl border-white/70 text-[#451A03] shadow-lg shadow-amber-900/5',
+          cardSolid: 'bg-white border-amber-200 text-[#451A03] shadow-sm',
+          cardGlass: 'bg-white/60 backdrop-blur-xl border-white/75 text-[#451A03] shadow-lg shadow-amber-900/5',
+          subCardSolid: 'bg-amber-50/70 border-amber-200',
+          subCardGlass: 'bg-white/50 backdrop-blur-md border-white/70',
+          brandSub: 'text-amber-900/75',
+          brandBadge: 'bg-amber-200/80 border-amber-300 text-amber-900',
+          navActive: 'bg-white/90 text-[#451A03] border-l-2 border-rose-500 shadow-sm',
+          navIdle: 'text-amber-900/75 hover:bg-white/50',
+          muted: 'text-amber-900/70',
+          input: 'bg-white/65 border-amber-200 text-[#451A03]',
+          thead: 'bg-amber-50/60 border-amber-200 text-amber-900/75',
+          divide: 'divide-amber-100',
+          track: 'bg-amber-100',
+          primaryBtn: 'bg-rose-500 hover:bg-rose-600',
+          secondaryBtn: 'bg-amber-600 hover:bg-amber-700',
+          accentText: 'text-rose-600',
+          okText: 'text-teal-700',
+          okBadge: 'bg-teal-50 text-teal-700 border-teal-200',
+          accentCard: 'bg-rose-100/60 border-rose-200 text-rose-950',
+          okCard: 'bg-teal-100/60 border-teal-200 text-teal-950',
+          barOk: 'bg-teal-500',
+          barAccent: 'bg-rose-400',
+          swatches: [['#FFFBEB', 'Cream'], ['#FEF3C7', 'Sunlit'], ['#F43F5E', 'Warm Rose'], ['#14B8A6', 'Teal']]
+        },
+        dark: {
+          body: 'bg-[#221208] text-[#FEF3C7]',
+          sidebarSolid: 'bg-[#190C05] border-amber-900/70 text-[#FEF3C7]',
+          sidebarGlass: 'bg-amber-950/55 backdrop-blur-xl border-amber-200/15 text-[#FEF3C7] shadow-xl shadow-black/25',
+          cardSolid: 'bg-[#2E190C] border-amber-800/60 text-[#FEF3C7] shadow-sm',
+          cardGlass: 'bg-amber-900/25 backdrop-blur-xl border-amber-200/15 text-[#FEF3C7] shadow-xl shadow-black/20',
+          subCardSolid: 'bg-[#3B2110] border-amber-700/60',
+          subCardGlass: 'bg-amber-800/25 backdrop-blur-md border-amber-200/15',
+          brandSub: 'text-amber-300/80',
+          brandBadge: 'bg-amber-500/20 border-amber-400/40 text-amber-300',
+          navActive: 'bg-amber-500/25 text-white border-l-2 border-rose-400',
+          navIdle: 'text-amber-200/80 hover:bg-amber-500/15',
+          muted: 'text-amber-200/75',
+          input: 'bg-amber-950/55 border-amber-400/25 text-[#FEF3C7]',
+          thead: 'bg-amber-950/45 border-amber-400/20 text-amber-300',
+          divide: 'divide-amber-300/15',
+          track: 'bg-amber-950/70',
+          primaryBtn: 'bg-rose-500 hover:bg-rose-600',
+          secondaryBtn: 'bg-amber-600 hover:bg-amber-500',
+          accentText: 'text-rose-300',
+          okText: 'text-teal-300',
+          okBadge: 'bg-teal-500/15 text-teal-300 border-teal-400/30',
+          accentCard: 'bg-rose-500/20 border-rose-400/30 text-rose-100',
+          okCard: 'bg-teal-500/15 border-teal-400/30 text-teal-100',
+          barOk: 'bg-teal-400',
+          barAccent: 'bg-rose-400',
+          swatches: [['#190C05', 'Espresso'], ['#2E190C', 'Amber Card'], ['#FB7185', 'Rose'], ['#2DD4BF', 'Teal']]
+        }
+      },
+      plum: {
+        blobs: ['#DDD6FE', '#FDE68A', '#F5D0FE'],
+        light: {
+          body: 'bg-[#FFFDF7] text-[#3B0764]',
+          sidebarSolid: 'bg-purple-950 border-purple-900 text-purple-100',
+          sidebarGlass: 'bg-purple-950/80 backdrop-blur-xl border-purple-300/20 text-purple-100 shadow-lg',
+          cardSolid: 'bg-white border-purple-200 text-[#3B0764] shadow-sm',
+          cardGlass: 'bg-white/60 backdrop-blur-xl border-white/75 text-[#3B0764] shadow-lg shadow-purple-900/5',
+          subCardSolid: 'bg-purple-50 border-purple-200',
+          subCardGlass: 'bg-white/50 backdrop-blur-md border-white/70',
+          brandSub: 'text-purple-300',
+          brandBadge: 'bg-amber-400/20 border-amber-300/40 text-amber-200',
+          navActive: 'bg-purple-800/80 text-white border-l-2 border-amber-400',
+          navIdle: 'text-purple-200 hover:bg-purple-800/50',
+          muted: 'text-purple-800/70',
+          input: 'bg-white/65 border-purple-200 text-[#3B0764]',
+          thead: 'bg-purple-50/60 border-purple-200 text-purple-800/75',
+          divide: 'divide-purple-100',
+          track: 'bg-purple-100',
+          primaryBtn: 'bg-amber-600 hover:bg-amber-700',
+          secondaryBtn: 'bg-purple-700 hover:bg-purple-800',
+          accentText: 'text-purple-700',
+          okText: 'text-emerald-700',
+          okBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          accentCard: 'bg-purple-100/60 border-purple-200 text-purple-950',
+          okCard: 'bg-emerald-100/60 border-emerald-200 text-emerald-950',
+          barOk: 'bg-emerald-500',
+          barAccent: 'bg-amber-500',
+          swatches: [['#FFFDF7', 'Alabaster'], ['#3B0764', 'Royal Plum'], ['#D97706', 'Gold'], ['#10B981', 'Emerald']]
+        },
+        dark: {
+          body: 'bg-[#19052B] text-[#FAF5FF]',
+          sidebarSolid: 'bg-[#11031F] border-purple-900 text-[#FAF5FF]',
+          sidebarGlass: 'bg-purple-950/60 backdrop-blur-xl border-purple-300/15 text-[#FAF5FF] shadow-xl shadow-black/25',
+          cardSolid: 'bg-[#25093E] border-purple-800 text-[#FAF5FF] shadow-sm',
+          cardGlass: 'bg-purple-900/30 backdrop-blur-xl border-purple-200/15 text-[#FAF5FF] shadow-xl shadow-black/20',
+          subCardSolid: 'bg-[#310E50] border-purple-700',
+          subCardGlass: 'bg-purple-800/25 backdrop-blur-md border-purple-200/15',
+          brandSub: 'text-purple-300',
+          brandBadge: 'bg-amber-400/20 border-amber-300/40 text-amber-300',
+          navActive: 'bg-purple-500/25 text-white border-l-2 border-amber-400',
+          navIdle: 'text-purple-300 hover:bg-purple-500/15',
+          muted: 'text-purple-300/85',
+          input: 'bg-purple-950/55 border-purple-400/25 text-[#FAF5FF]',
+          thead: 'bg-purple-950/45 border-purple-400/20 text-purple-300',
+          divide: 'divide-purple-300/15',
+          track: 'bg-purple-950/70',
+          primaryBtn: 'bg-amber-500 hover:bg-amber-600',
+          secondaryBtn: 'bg-purple-600 hover:bg-purple-500',
+          accentText: 'text-amber-300',
+          okText: 'text-emerald-300',
+          okBadge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          accentCard: 'bg-purple-500/20 border-purple-400/30 text-purple-100',
+          okCard: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-100',
+          barOk: 'bg-emerald-400',
+          barAccent: 'bg-amber-400',
+          swatches: [['#11031F', 'Midnight Plum'], ['#25093E', 'Plum Card'], ['#FBBF24', 'Gold'], ['#34D399', 'Emerald']]
+        }
+      },
+      terracotta: {
+        blobs: ['#FED7AA', '#BBF7D0', '#FDE68A'],
+        light: {
+          body: 'bg-[#FDF6EE] text-[#431407]',
+          sidebarSolid: 'bg-gradient-to-b from-orange-100 via-amber-50 to-orange-100 border-orange-200 text-[#431407]',
+          sidebarGlass: 'bg-orange-100/50 backdrop-blur-xl border-white/70 text-[#431407] shadow-lg shadow-orange-900/5',
+          cardSolid: 'bg-white border-orange-200 text-[#431407] shadow-sm',
+          cardGlass: 'bg-white/60 backdrop-blur-xl border-white/75 text-[#431407] shadow-lg shadow-orange-900/5',
+          subCardSolid: 'bg-orange-50/70 border-orange-200',
+          subCardGlass: 'bg-white/50 backdrop-blur-md border-white/70',
+          brandSub: 'text-orange-800/75',
+          brandBadge: 'bg-orange-200/80 border-orange-300 text-orange-900',
+          navActive: 'bg-white/90 text-[#431407] border-l-2 border-orange-700 shadow-sm',
+          navIdle: 'text-orange-900/75 hover:bg-white/50',
+          muted: 'text-orange-900/70',
+          input: 'bg-white/65 border-orange-200 text-[#431407]',
+          thead: 'bg-orange-50/60 border-orange-200 text-orange-900/75',
+          divide: 'divide-orange-100',
+          track: 'bg-orange-100',
+          primaryBtn: 'bg-orange-700 hover:bg-orange-800',
+          secondaryBtn: 'bg-emerald-700 hover:bg-emerald-800',
+          accentText: 'text-orange-700',
+          okText: 'text-emerald-700',
+          okBadge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+          accentCard: 'bg-orange-100/60 border-orange-200 text-orange-950',
+          okCard: 'bg-emerald-100/60 border-emerald-200 text-emerald-950',
+          barOk: 'bg-emerald-600',
+          barAccent: 'bg-orange-600',
+          swatches: [['#FDF6EE', 'Warm Sand'], ['#FFEDD5', 'Peach'], ['#C2410C', 'Terracotta'], ['#15803D', 'Sage']]
+        },
+        dark: {
+          body: 'bg-[#261008] text-[#FFEDD5]',
+          sidebarSolid: 'bg-[#1B0B05] border-orange-900/70 text-[#FFEDD5]',
+          sidebarGlass: 'bg-orange-950/55 backdrop-blur-xl border-orange-200/15 text-[#FFEDD5] shadow-xl shadow-black/25',
+          cardSolid: 'bg-[#33160B] border-orange-800/60 text-[#FFEDD5] shadow-sm',
+          cardGlass: 'bg-orange-900/25 backdrop-blur-xl border-orange-200/15 text-[#FFEDD5] shadow-xl shadow-black/20',
+          subCardSolid: 'bg-[#421E10] border-orange-700/60',
+          subCardGlass: 'bg-orange-800/25 backdrop-blur-md border-orange-200/15',
+          brandSub: 'text-orange-300/80',
+          brandBadge: 'bg-orange-500/20 border-orange-400/40 text-orange-200',
+          navActive: 'bg-orange-500/25 text-white border-l-2 border-emerald-400',
+          navIdle: 'text-orange-200/80 hover:bg-orange-500/15',
+          muted: 'text-orange-200/75',
+          input: 'bg-orange-950/55 border-orange-400/25 text-[#FFEDD5]',
+          thead: 'bg-orange-950/45 border-orange-400/20 text-orange-300',
+          divide: 'divide-orange-300/15',
+          track: 'bg-orange-950/70',
+          primaryBtn: 'bg-orange-600 hover:bg-orange-500',
+          secondaryBtn: 'bg-emerald-600 hover:bg-emerald-500',
+          accentText: 'text-orange-300',
+          okText: 'text-emerald-300',
+          okBadge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          accentCard: 'bg-orange-500/20 border-orange-400/30 text-orange-100',
+          okCard: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-100',
+          barOk: 'bg-emerald-400',
+          barAccent: 'bg-orange-400',
+          swatches: [['#1B0B05', 'Mahogany'], ['#33160B', 'Clay Card'], ['#FB923C', 'Terracotta'], ['#34D399', 'Sage']]
+        }
+      },
+      cobalt: {
+        blobs: ['#BFDBFE', '#A7F3D0', '#C7D2FE'],
+        light: {
+          body: 'bg-[#F3F8FF] text-[#0F1E3D]',
+          sidebarSolid: 'bg-[#0C1B3A] border-blue-900 text-blue-100',
+          sidebarGlass: 'bg-[#0C1B3A]/85 backdrop-blur-xl border-blue-300/20 text-blue-100 shadow-lg',
+          cardSolid: 'bg-white border-blue-200 text-[#0F1E3D] shadow-sm',
+          cardGlass: 'bg-white/60 backdrop-blur-xl border-white/75 text-[#0F1E3D] shadow-lg shadow-blue-900/5',
+          subCardSolid: 'bg-blue-50/70 border-blue-200',
+          subCardGlass: 'bg-white/50 backdrop-blur-md border-white/70',
+          brandSub: 'text-blue-300',
+          brandBadge: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+          navActive: 'bg-blue-800/80 text-white border-l-2 border-emerald-400',
+          navIdle: 'text-blue-200 hover:bg-blue-800/50',
+          muted: 'text-blue-900/70',
+          input: 'bg-white/65 border-blue-200 text-[#0F1E3D]',
+          thead: 'bg-blue-50/60 border-blue-200 text-blue-900/75',
+          divide: 'divide-blue-100',
+          track: 'bg-blue-100',
+          primaryBtn: 'bg-blue-600 hover:bg-blue-700',
+          secondaryBtn: 'bg-emerald-600 hover:bg-emerald-700',
+          accentText: 'text-blue-600',
+          okText: 'text-emerald-600',
+          okBadge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          accentCard: 'bg-blue-100/60 border-blue-200 text-blue-950',
+          okCard: 'bg-emerald-100/60 border-emerald-200 text-emerald-950',
+          barOk: 'bg-emerald-500',
+          barAccent: 'bg-blue-500',
+          swatches: [['#F3F8FF', 'Ice Blue'], ['#0C1B3A', 'Midnight Blue'], ['#2563EB', 'Cobalt'], ['#10B981', 'Emerald']]
+        },
+        dark: {
+          body: 'bg-[#081226] text-[#EFF6FF]',
+          sidebarSolid: 'bg-[#050C1B] border-blue-900/80 text-[#EFF6FF]',
+          sidebarGlass: 'bg-blue-950/60 backdrop-blur-xl border-blue-300/15 text-[#EFF6FF] shadow-xl shadow-black/25',
+          cardSolid: 'bg-[#0E1D3B] border-blue-800/70 text-[#EFF6FF] shadow-sm',
+          cardGlass: 'bg-blue-900/25 backdrop-blur-xl border-blue-200/15 text-[#EFF6FF] shadow-xl shadow-black/20',
+          subCardSolid: 'bg-[#14274E] border-blue-700/70',
+          subCardGlass: 'bg-blue-800/25 backdrop-blur-md border-blue-200/15',
+          brandSub: 'text-blue-300',
+          brandBadge: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+          navActive: 'bg-blue-500/25 text-white border-l-2 border-emerald-400',
+          navIdle: 'text-blue-200/80 hover:bg-blue-500/15',
+          muted: 'text-blue-200/80',
+          input: 'bg-blue-950/55 border-blue-400/25 text-[#EFF6FF]',
+          thead: 'bg-blue-950/45 border-blue-400/20 text-blue-300',
+          divide: 'divide-blue-300/15',
+          track: 'bg-blue-950/70',
+          primaryBtn: 'bg-blue-500 hover:bg-blue-600',
+          secondaryBtn: 'bg-emerald-600 hover:bg-emerald-500',
+          accentText: 'text-blue-300',
+          okText: 'text-emerald-300',
+          okBadge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          accentCard: 'bg-blue-500/20 border-blue-400/30 text-blue-100',
+          okCard: 'bg-emerald-500/15 border-emerald-400/30 text-emerald-100',
+          barOk: 'bg-emerald-400',
+          barAccent: 'bg-blue-400',
+          swatches: [['#050C1B', 'Deep Navy'], ['#0E1D3B', 'Cobalt Card'], ['#60A5FA', 'Sky Blue'], ['#34D399', 'Emerald']]
+        }
+      }
+    };
+
+    const stores = [
+      { id: '6142', banner: 'IG', brand: 'Indigo Grove', city: 'Toronto, ON', stage: 'IT Staging & Telecom', health: 'At Risk', sqft: '4,800', pos: '4', circuit: 'Fiber 200M Active', mall: 'Northgate Promenade' },
+      { id: '6302', banner: 'MV', brand: 'Maven & Vale', city: 'Mississauga, ON', stage: 'Low-Voltage & Power Poles', health: 'On Track', sqft: '5,200', pos: '4', circuit: 'LTE Backup Staged', mall: 'Cedar Ridge Galleria' },
+      { id: '6012', banner: 'AN', brand: 'Avenue Nine', city: 'Edison, NJ', stage: 'Site Survey', health: 'On Track', sqft: '3,900', pos: '3', circuit: 'Circuit Order Submitted', mall: 'Harborview Commons' },
+      { id: '6004', banner: 'RL', brand: 'Rosalind', city: 'Austin, TX', stage: 'Grand Open', health: 'Complete', sqft: '6,100', pos: '5', circuit: 'Dual-WAN Commissioned', mall: 'Southpark Crossing' },
+      { id: '6208', banner: 'NPT', brand: 'Northpoint', city: 'Calgary, AB', stage: 'Grand Open', health: 'Complete', sqft: '4,400', pos: '3', circuit: 'Dual-WAN Commissioned', mall: 'Chinook West' },
+    ];
+
+    const meta = {
+      overview: { title: 'Overview', subtitle: 'Unified 1-scale layout — Glass & Solid modes, zero pop-outs' },
+      stores: { title: 'Store Directory', subtitle: 'Filterable fleet table with inline Store Detail panel' },
+      calendar: { title: '4-5-4 Calendar (Inline)', subtitle: 'Embedded weekly schedule — no pop-out Window' },
+      compliance: { title: 'Landlord Compliance (Inline)', subtitle: 'Embedded property rules and outreach editor — no pop-out Window' },
+      settings: { title: 'Settings', subtitle: 'Theme palette, Light/Dark mode, Glass/Solid surface, and workspace options (TBD)' },
+    };
+
+    let currentTab = 'overview';
+    let currentScheme = 'lavender';
+    let currentMode = 'light';
+    let currentSurface = 'glass';
+
+    function t() { return themes[currentScheme][currentMode]; }
+    function cardClass() { return currentSurface === 'glass' ? t().cardGlass : t().cardSolid; }
+    function subCardClass() { return currentSurface === 'glass' ? t().subCardGlass : t().subCardSolid; }
+    function sidebarClass() { return currentSurface === 'glass' ? t().sidebarGlass : t().sidebarSolid; }
+
+    function badge(health) {
+      const th = t();
+      if (health === 'Complete' || health === 'On Track') {
+        return `<span class="px-2.5 py-0.5 rounded-full ${th.okBadge} border font-medium">${health}</span>`;
+      }
+      if (health === 'At Risk') {
+        return `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 border border-rose-400/30 font-medium">${health}</span>`;
+      }
+      return `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 font-medium">${health}</span>`;
+    }
+
+    function applyTheme(scheme, mode, surface) {
+      currentScheme = scheme;
+      currentMode = mode;
+      currentSurface = surface;
+      const th = t();
+      const blobs = themes[scheme].blobs;
+
+      document.getElementById('ambient-layer').style.opacity = surface === 'glass' ? '1' : '0';
+      document.getElementById('blob-1').style.background = blobs[0];
+      document.getElementById('blob-2').style.background = blobs[1];
+      document.getElementById('blob-3').style.background = blobs[2];
+
+      document.getElementById('app-body').className = `antialiased m-0 p-0 transition-colors min-h-screen relative overflow-x-hidden ${th.body}`;
+      document.getElementById('app-sidebar').className = `w-full md:w-60 shrink-0 p-4 flex md:flex-col justify-between gap-4 border-b md:border-b-0 md:border-r transition-all ${sidebarClass()}`;
+      document.getElementById('brand-sub').className = `text-xs ${th.brandSub}`;
+      document.getElementById('brand-badge').className = `w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs ${th.brandBadge}`;
+      document.getElementById('mobile-tag').className = `md:hidden text-xs px-2.5 py-1 rounded-lg border ${subCardClass()}`;
+      document.getElementById('swatch-box').className = `hidden md:block pt-4 border-t space-y-2 text-xs ${th.divide}`;
+      document.getElementById('swatch-title').className = `font-medium uppercase tracking-wider ${th.brandSub}`;
+
+      document.getElementById('top-header').className = `flex flex-wrap items-center justify-between gap-4 pb-4 border-b ${th.divide}`;
+      document.getElementById('page-subtitle').className = `text-xs ${th.muted}`;
+      const schemeNames = { lavender: 'Lavender & Coral', sunlit: 'Sunlit Amber & Rose', plum: 'Royal Plum & Gold', terracotta: 'Terracotta & Sage', cobalt: 'Emerald & Blue' };
+      const pillBtn = document.getElementById('theme-pill-btn');
+      pillBtn.textContent = `Theme: ${schemeNames[scheme]} · ${mode === 'light' ? 'Light' : 'Dark'} · ${surface === 'glass' ? 'Glass' : 'Solid'}`;
+      pillBtn.className = `text-xs px-3 py-1.5 rounded-lg border font-medium transition-colors ${cardClass()}`;
+      document.getElementById('scheme-bar').className = `flex flex-wrap rounded-lg border p-1 gap-1 ${subCardClass()}`;
+      document.getElementById('surface-bar').className = `inline-flex rounded-lg border p-1 gap-1 ${subCardClass()}`;
+      document.getElementById('mode-bar').className = `inline-flex rounded-lg border p-1 gap-1 ${subCardClass()}`;
+
+      document.querySelectorAll('.surface-card').forEach(el => {
+        const baseLayout = el.classList.contains('lg:col-span-2') ? 'lg:col-span-2 ' : '';
+        const pad = el.tagName === 'DIV' && el.querySelector('table') ? 'overflow-hidden ' : 'p-4 ';
+        const align = el.tagName === 'BUTTON' ? 'text-left ' : '';
+        const space = el.classList.contains('space-y-3') ? 'space-y-3 ' : (el.classList.contains('flex') ? 'flex flex-wrap items-center justify-between gap-3 ' : '');
+        el.className = `surface-card ${baseLayout}${align}${space}${pad}border rounded-xl transition-all ${cardClass()}`;
+      });
+      document.getElementById('tab-stores').querySelector('.surface-card').className = `surface-card border rounded-xl p-4 flex flex-wrap items-center gap-3 transition-all ${cardClass()}`;
+
+      document.querySelectorAll('.sub-card').forEach(el => {
+        el.className = `sub-card p-3 rounded-lg border space-y-1 ${subCardClass()}`;
+      });
+      document.querySelectorAll('.muted-text').forEach(el => {
+        el.className = `muted-text text-xs ${th.muted}`;
+      });
+      document.querySelectorAll('.input-field').forEach(el => {
+        const extra = el.classList.contains('flex-1') ? 'flex-1 min-w-[180px] ' : (el.classList.contains('w-full') ? 'w-full ' : '');
+        el.className = `input-field ${extra}text-xs px-3 py-1.5 rounded-lg border focus:outline-none ${th.input}`;
+      });
+      document.querySelectorAll('.track-bg').forEach(el => {
+        el.className = `track-bg w-full h-2 rounded-full overflow-hidden ${th.track}`;
+      });
+
+      document.getElementById('store-thead-row').className = `border-b ${th.thead}`;
+      document.getElementById('comp-thead-row').className = `border-b ${th.thead}`;
+      document.getElementById('store-tbody').className = `divide-y ${th.divide}`;
+      document.getElementById('compliance-tbody').className = `divide-y ${th.divide}`;
+
+      document.getElementById('primary-cta').className = `text-xs px-3 py-1.5 rounded-lg text-white font-medium transition-colors ${th.primaryBtn}`;
+      document.getElementById('save-rule-btn').className = `w-full py-1.5 rounded-lg text-white font-medium transition-colors ${th.secondaryBtn}`;
+      document.getElementById('kpi-live-sub').className = `text-xs font-medium mt-1 ${th.okText}`;
+      document.getElementById('kpi-prog-sub').className = `text-xs font-medium mt-1 ${th.accentText}`;
+      document.getElementById('kpi-cal-sub').className = `text-xs font-medium mt-1 ${th.accentText}`;
+      document.getElementById('open-dir-link').className = `text-xs hover:underline font-medium ${th.accentText}`;
+      document.getElementById('sched-badge').className = `font-medium ${th.accentText}`;
+      document.getElementById('bar-done').className = `h-full rounded-full ${th.barOk}`;
+      document.getElementById('bar-staging').className = `h-full rounded-full ${th.barAccent}`;
+      document.getElementById('bar-lv').className = `h-full rounded-full ${th.barAccent}`;
+      document.getElementById('bar-survey').className = `h-full rounded-full ${th.barAccent}`;
+
+      const roles = ['60% Base', '30% Surface', '10% Accent', 'Status'];
+      document.getElementById('palette-swatches').innerHTML = th.swatches.map(([hex, label], idx) =>
+        `<div class="flex items-center justify-between gap-2"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-black/15 inline-block" style="background:${hex}"></span>${label}</span><span class="opacity-70">${roles[idx] || ''}</span></div>`
+      ).join('');
+
+      document.querySelectorAll('.scheme-btn').forEach(btn => {
+        const active = btn.dataset.scheme === scheme;
+        btn.className = active
+          ? `scheme-btn px-2.5 py-1 rounded-md font-medium text-white ${th.primaryBtn}`
+          : `scheme-btn px-2.5 py-1 rounded-md font-medium ${th.muted}`;
+      });
+      document.querySelectorAll('.surface-btn').forEach(btn => {
+        const active = btn.dataset.surface === surface;
+        btn.className = active
+          ? `surface-btn px-2.5 py-1 rounded-md font-medium text-white ${th.secondaryBtn}`
+          : `surface-btn px-2.5 py-1 rounded-md font-medium ${th.muted}`;
+      });
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? `mode-btn px-2.5 py-1 rounded-md font-medium text-white ${th.secondaryBtn}`
+          : `mode-btn px-2.5 py-1 rounded-md font-medium ${th.muted}`;
+      });
+
+      activateTab(currentTab);
+      renderStores();
+      renderCalendar();
+      renderCompliance();
+    }
+
+    function activateTab(id) {
+      currentTab = id;
+      const th = t();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.tab === id;
+        b.className = `nav-btn text-left text-xs font-medium px-3 py-2 rounded-lg transition-colors ${active ? th.navActive : th.navIdle}`;
+      });
+
+      document.getElementById('page-title').textContent = meta[id].title;
+      document.getElementById('page-subtitle').textContent = meta[id].subtitle;
+    }
+
+    function selectStore(st) {
+      const th = t();
+      document.getElementById('store-detail').innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b ${th.divide}">
+          <div>
+            <div class="text-sm font-semibold">Store ${st.id} · ${st.brand}</div>
+            <div class="${th.muted}">${st.mall} (${st.city})</div>
+          </div>
+          ${badge(st.health)}
+        </div>
+        <div class="space-y-1">
+          <div class="font-medium">Lifecycle Stage</div>
+          <div class="${th.muted}">${st.stage}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t ${th.divide} ${th.muted}">
+          <div><span class="opacity-70 block">Area</span>${st.sqft} sq ft</div>
+          <div><span class="opacity-70 block">POS Terminals</span>${st.pos}</div>
+        </div>
+        <div class="pt-3 border-t ${th.divide}">
+          <div class="font-medium mb-1">Telecom Circuit</div>
+          <div class="${th.muted}">${st.circuit}</div>
+        </div>
+      `;
+    }
+
+    function renderStores() {
+      const th = t();
+      const q = document.getElementById('store-search').value.toLowerCase();
+      const b = document.getElementById('banner-filter').value;
+      const list = stores.filter(st =>
+        (b === 'ALL' || st.banner === b) &&
+        (!q || st.id.includes(q) || st.brand.toLowerCase().includes(q) || st.city.toLowerCase().includes(q))
+      );
+
+      const tbody = document.getElementById('store-tbody');
+      tbody.innerHTML = list.map(st => `
+        <tr data-id="${st.id}" class="cursor-pointer transition-colors">
+          <td class="py-3 px-4 font-mono font-semibold">${st.id}</td>
+          <td class="py-3 px-4">${st.brand} (${st.banner})</td>
+          <td class="py-3 px-4 ${th.muted}">${st.city}</td>
+          <td class="py-3 px-4">${st.stage}</td>
+          <td class="py-3 px-4">${badge(st.health)}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          const found = stores.find(x => x.id === tr.dataset.id);
+          if (found) selectStore(found);
+        });
+      });
+
+      if (list.length > 0) selectStore(list[0]);
+    }
+
+    function renderCalendar() {
+      const th = t();
+      const days = [
+        { day: 'Mon · Nov 16', title: '6142 · Indigo Grove', desc: 'Site Survey · Completed', cls: th.okCard },
+        { day: 'Tue · Nov 17', title: '6302 · Maven & Vale', desc: 'Cat6 Cabling · 08:00 AM', cls: th.accentCard },
+        { day: 'Wed · Nov 18', title: '6012 · Avenue Nine', desc: 'Circuit Turn-Up · Pending', cls: 'bg-amber-500/15 border-amber-400/40' },
+        { day: 'Thu · Nov 19', title: '6004 · Rosalind', desc: 'Pre-Opening QA · Ready', cls: th.okCard },
+        { day: 'Fri · Nov 20', title: null, desc: 'No dispatches scheduled' }
+      ];
+      document.getElementById('calendar-grid').innerHTML = days.map(d => `
+        <div class="border rounded-xl p-4 space-y-3 ${cardClass()}">
+          <div class="font-semibold pb-2 border-b ${th.divide}">${d.day}</div>
+          ${d.title
+            ? `<div class="p-3 rounded-lg border space-y-1 ${d.cls}">
+                 <div class="font-semibold">${d.title}</div>
+                 <div class="opacity-85">${d.desc}</div>
+               </div>`
+            : `<div class="italic py-2 ${th.muted}">${d.desc}</div>`}
+        </div>
+      `).join('');
+    }
+
+    function renderCompliance() {
+      const th = t();
+      document.getElementById('compliance-tbody').innerHTML = `
+        <tr>
+          <td class="py-3 px-4 font-medium">Northgate Promenade</td>
+          <td class="py-3 px-4 ${th.muted}">ON, CA</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full border ${th.okBadge}">Confirmed</span></td>
+          <td class="py-3 px-4 ${th.muted}">COI $2M · Non-Union</td>
+        </tr>
+        <tr>
+          <td class="py-3 px-4 font-medium">Harborview Commons</td>
+          <td class="py-3 px-4 ${th.muted}">NJ, US</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 border border-rose-400/30">Pending</span></td>
+          <td class="py-3 px-4 ${th.muted}">COI $5M · Union Required</td>
+        </tr>
+        <tr>
+          <td class="py-3 px-4 font-medium">Cedar Ridge Galleria</td>
+          <td class="py-3 px-4 ${th.muted}">TX, US</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full border ${th.okBadge}">Confirmed</span></td>
+          <td class="py-3 px-4 ${th.muted}">After-Hours Dock Only</td>
+        </tr>
+      `;
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.tab)));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => activateTab(b.dataset.jump)));
+    document.querySelectorAll('.scheme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.scheme, currentMode, currentSurface)));
+    document.querySelectorAll('.surface-btn').forEach(b => b.addEventListener('click', () => applyTheme(currentScheme, currentMode, b.dataset.surface)));
+    document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => applyTheme(currentScheme, b.dataset.mode, currentSurface)));
+    document.getElementById('store-search').addEventListener('input', renderStores);
+    document.getElementById('banner-filter').addEventListener('change', renderStores);
+
+    applyTheme('lavender', 'light', 'glass');
+  </script>
+</body>
+</html>
