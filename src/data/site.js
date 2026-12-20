@@ -71,26 +71,26 @@ export const skillGroups = [
 // status.tone: "live" (green), "wip" (amber), or "neutral"
 export const projects = [
   {
-    id: "siteline-ym",
-    title: "SiteLine — Retail Store Tracking",
-    subtitle: "Retail inventory, importer & multi-store tracking platform",
+    id: "siteline",
+    title: "SiteLine — Retail Rollout Tracking",
+    subtitle: "Store directory, work orders, 4-5-4 fiscal calendar & landlord compliance",
     status: { label: "Prototype", tone: "wip" },
     skillGroups: ["systems", "fullstack", "infra"],
-    repoUrl: "https://github.com/DeathSurvivor02/ym-inc-store-tracking",
+    repoUrl: "https://github.com/DeathSurvivor02/siteline",
     description:
-      "A self-initiated store-tracking and inventory platform, built on my own time with simulated data and modeled on a retail POS rollout workflow. Combines a C# desktop client, automated CSV/inventory importer, and React dashboard backed by Neon PostgreSQL.",
+      "A self-initiated retail rollout tracking platform built with sample data, combining a C# WPF desktop client, CSV roster importer, and React dashboard backed by Neon PostgreSQL.",
     flow: [
-      { label: "Store Importer", sub: "SKU / batch sync" },
-      { label: "C# / Node Engine", sub: "Validation & ledger" },
-      { label: "Neon PostgreSQL", sub: "Store inventory DB" },
+      { label: "Roster Importer", sub: "CSV store sync" },
+      { label: "C# / Node Engine", sub: "Work orders & 4-5-4" },
+      { label: "Neon PostgreSQL", sub: "Rollout & rules DB" },
     ],
     notes: [
-      "Automated batch importer ingesting store-level SKU counts, transfers, and stock discrepancies.",
-      "C# desktop application interfacing with relational database records and barcode audit trails.",
-      "React frontend dashboard visualizing per-store inventory health and audit timelines.",
-      "Portable standalone sandbox build supporting offline/flash-drive retail deployment.",
+      "Unified single-window layout with inline Overview, Store Directory, 4-5-4 Calendar, Landlord Compliance, and Settings.",
+      "60-30-10 color system with 5 gray-free themes, Light/Dark modes, and Glass/Solid surface styling.",
+      "CSV roster importer and PostgreSQL/Neon schema tracking store lifecycle stages and work orders.",
+      "Interactive live UI preview running entirely on fictional sample fleet data.",
     ],
-    stack: ["C# / .NET", "React", "TypeScript", "PostgreSQL (Neon)", "Batch Importer", "Docker"],
+    stack: ["C# / .NET", "React", "TypeScript", "PostgreSQL (Neon)", "CSV Importer", "Docker"],
     demo: "siteline",
   },
   {
