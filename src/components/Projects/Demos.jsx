@@ -85,40 +85,46 @@ const ValorantDemo = () => {
   );
 };
 
-// ─── SiteLine: inventory ledger ─────────────────────────────────────────────
+// ─── SiteLine: rollout work orders ──────────────────────────────────────────
 
-const stores = ["STR-042 Toronto", "STR-109 Mississauga", "STR-074 Vaughan", "STR-018 Scarborough"];
+const stores = ["Store 042 · Toronto", "Store 109 · Mississauga", "Store 074 · Vaughan", "Store 018 · Oakville"];
+const workTypes = ["Site survey", "Cabling", "Circuit turn-up", "POS install"];
+const steps = ["Scheduled", "In progress", "Done"];
 
 const SitelineDemo = () => {
   const nextId = useRef(3);
-  const [total, setTotal] = useState(1428);
   const [rows, setRows] = useState([
-    { id: 0, store: "STR-042 Toronto", sku: "YM-88412", delta: 24 },
-    { id: 1, store: "STR-109 Mississauga", sku: "YM-30914", delta: -6 },
-    { id: 2, store: "STR-018 Scarborough", sku: "YM-55201", delta: 12 },
+    { id: 0, store: stores[0], work: "Cabling", step: 1 },
+    { id: 1, store: stores[1], work: "Site survey", step: 2 },
+    { id: 2, store: stores[2], work: "Circuit turn-up", step: 0 },
   ]);
+  const done = rows.filter((r) => r.step === steps.length - 1).length;
 
-  const addBatch = () => {
-    const delta = randomInt(2, 19);
-    const row = {
-      id: nextId.current++,
-      store: stores[randomInt(0, stores.length - 1)],
-      sku: `YM-${randomInt(10000, 99999)}`,
-      delta,
-    };
-    setTotal((t) => t + delta);
-    setRows((prev) => [row, ...prev].slice(0, 4));
-  };
+  // Advance the oldest open order; when every row is done, schedule a new one.
+  const advance = () =>
+    setRows((prev) => {
+      const i = prev.findIndex((r) => r.step < steps.length - 1);
+      if (i === -1) {
+        const row = {
+          id: nextId.current++,
+          store: stores[randomInt(0, stores.length - 1)],
+          work: workTypes[randomInt(0, workTypes.length - 1)],
+          step: 0,
+        };
+        return [row, ...prev].slice(0, 4);
+      }
+      return prev.map((r, j) => (j === i ? { ...r, step: r.step + 1 } : r));
+    });
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={addBatch} className="btn btn-primary btn-sm font-mono">
+        <button type="button" onClick={advance} className="btn btn-primary btn-sm font-mono">
           <Play />
-          Import transfer batch
+          Advance work order
         </button>
         <p className="text-sm text-muted" aria-live="polite">
-          Units tracked: <span className="font-mono font-medium text-fg">{total.toLocaleString()}</span>
+          Done: <span className="font-mono font-medium text-fg">{done} / {rows.length}</span>
         </p>
       </div>
 
@@ -127,18 +133,17 @@ const SitelineDemo = () => {
           <thead>
             <tr className="text-subtle">
               <th scope="col" className="font-normal px-4 py-2.5 border-b border-line">Store</th>
-              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line">SKU</th>
-              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line text-right">Change</th>
+              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line">Work order</th>
+              <th scope="col" className="font-normal px-4 py-2.5 border-b border-line text-right">Status</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr key={row.id} className="text-fg">
                 <td className="px-4 py-2 whitespace-nowrap">{row.store}</td>
-                <td className="px-4 py-2 text-muted">{row.sku}</td>
-                <td className={`px-4 py-2 text-right whitespace-nowrap ${row.delta > 0 ? "text-ok" : "text-accent-2"}`}>
-                  {row.delta > 0 ? "+" : "−"}
-                  {Math.abs(row.delta)} units
+                <td className="px-4 py-2 text-muted">{row.work}</td>
+                <td className={`px-4 py-2 text-right whitespace-nowrap ${row.step === steps.length - 1 ? "text-ok" : "text-muted"}`}>
+                  {steps[row.step]}
                 </td>
               </tr>
             ))}
